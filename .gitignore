@@ -1,0 +1,11 @@
+.npm-cache/
+_backup-0.1.1/
+_src/node_modules/
+_src/dist/
+_src/android/.gradle/
+_src/android/build/
+_src/android/app/build/
+_src/android/local.properties
+*.apk
+.DS_Store
+Thumbs.db

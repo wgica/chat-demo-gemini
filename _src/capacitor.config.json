@@ -1,0 +1,13 @@
+{
+  "appId": "com.geminichat.app",
+  "appName": "Gemini Chat",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
