@@ -26,7 +26,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Accept Android SDK licenses & install SDK 37
+      - name: Accept Android SDK licenses
         shell: bash
         run: |
           set +o pipefail
@@ -35,8 +35,7 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
           SDKMANAGER=$(find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n 1)
           echo "Using sdkmanager: $SDKMANAGER (sdk_root=$SDK_DIR)"
-          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null
-          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" "platforms;android-37"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null || true
 
       - name: Install dependencies
         working-directory: _src
