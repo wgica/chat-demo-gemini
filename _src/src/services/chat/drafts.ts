@@ -43,8 +43,12 @@ const updateDraft = (sessionId: string | null, update: (draft: Draft) => Draft) 
     return { drafts }
   })
 
-export const setDraftText = (sessionId: string | null, text: string) =>
+export const setDraftText = (sessionId: string | null, text: string) => {
+  if (getDraft(sessionId).text === text) {
+    return
+  }
   updateDraft(sessionId, (draft) => ({ ...draft, text }))
+}
 
 const upload = (attachment: DraftAttachment, apiKey: string) => {
   // 上传任务负责记录错误，输入框的附件卡片展示失败及重试入口。
